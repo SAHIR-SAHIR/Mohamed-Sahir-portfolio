@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "./portfolio.css";
+
+html { scroll-behavior: smooth; }
+body { background-color: var(--c-black); color: var(--c-text); overflow-x: hidden; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--c-mint) 70%, var(--c-black)); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-mint); }

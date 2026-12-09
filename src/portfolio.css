@@ -1,0 +1,156 @@
+/* =========================================================
+1. DESIGN TOKENS — Obsidian green + one mint accent
+   ~70% near-black green surfaces · ~25% light text · ~5% mint accent
+========================================================= */
+:root {
+  --c-black: #050A08;
+  --c-forest: #0A1A14;
+  --c-panel: #0E231B;
+  --c-text: #EAF4EE;
+  --c-mint: #39E58C;
+
+  --pf-bg: var(--c-black);
+  --pf-bg-alt: var(--c-forest);
+  --pf-card: color-mix(in srgb, var(--c-panel) 70%, var(--c-black));
+  --pf-text: var(--c-text);
+  --pf-muted: #8FA89B;
+  --pf-accent: var(--c-mint);
+  --pf-accent-2: var(--c-mint);
+  --pf-cta: var(--c-mint);
+  --pf-on-accent: var(--c-black);
+  --pf-border: color-mix(in srgb, var(--c-text) 10%, transparent);
+  --pf-success: var(--c-mint);
+
+  --pf-accent-soft: color-mix(in srgb, var(--c-mint) 16%, transparent);
+  --pf-nav-bg: color-mix(in srgb, var(--c-black) 72%, transparent);
+
+  --pf-font: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --pf-font-display: 'Space Grotesk', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  --pf-radius-card: 1rem;
+  --pf-radius-btn: 0.625rem;
+  --pf-radius-chip: 0.375rem;
+
+  --pf-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --pf-shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--c-mint) 35%, transparent);
+}
+
+/* =========================================================
+2. PAGE
+========================================================= */
+html, body { background-color: var(--c-black); color: var(--c-text); color-scheme: dark; }
+
+.pf-root { font-family: var(--pf-font); background-color: transparent; color: var(--pf-text); }
+h1, h2, h3 { font-family: var(--pf-font-display); }
+
+.pf-root :focus-visible { outline: 2px solid var(--c-mint); outline-offset: 3px; }
+::selection { background: var(--c-mint); color: var(--c-black); }
+
+/* Section atmosphere: soft mint glow + faint grid, no clutter */
+.pf-aura {
+  background:
+    radial-gradient(40rem 22rem at 90% -5%, color-mix(in srgb, var(--c-mint) 9%, transparent), transparent 70%),
+    radial-gradient(36rem 20rem at 0% 105%, color-mix(in srgb, var(--c-mint) 6%, transparent), transparent 70%);
+}
+.pf-gridlines {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--c-text) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-text) 3.5%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+          mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+}
+
+/* Large outlined section index (editorial detail) */
+.pf-index {
+  font-family: var(--pf-font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--c-mint) 45%, transparent);
+}
+
+/* =========================================================
+3. CARDS & BUTTONS
+========================================================= */
+.pf-card-hover { transition: translate 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.pf-card-hover:hover { translate: 0 -4px; border-color: var(--pf-accent); box-shadow: var(--pf-shadow-hover); }
+
+.pf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem; border: 1px solid transparent; border-radius: var(--pf-radius-btn);
+  font-size: 0.875rem; font-weight: 700; cursor: pointer;
+  transition: translate 0.3s, border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.pf-btn:hover { translate: 0 -2px; }
+.pf-btn-primary { background: var(--pf-cta); color: var(--pf-on-accent); }
+.pf-btn-primary:hover { box-shadow: 0 10px 30px color-mix(in srgb, var(--c-mint) 35%, transparent); }
+.pf-btn-secondary { background: transparent; color: var(--pf-text); border-color: color-mix(in srgb, var(--c-text) 25%, transparent); }
+.pf-btn-secondary:hover { border-color: var(--pf-accent); background: var(--pf-accent-soft); }
+
+/* =========================================================
+4. HERO
+========================================================= */
+.pf-hero-fallback {
+  background:
+    radial-gradient(60rem 34rem at 78% 10%, color-mix(in srgb, var(--c-mint) 14%, transparent), transparent 70%),
+    radial-gradient(40rem 30rem at 0% 100%, color-mix(in srgb, #0F3B2A 80%, transparent), transparent 70%),
+    var(--c-black);
+}
+.pf-hero-video {
+  object-position: 64% 14%;
+  filter: saturate(0.9) contrast(1.08) brightness(0.75);
+  opacity: 0; transition: opacity 0.9s ease;
+}
+.pf-hero-video[data-ready='true'] { opacity: 0.9; }
+
+.pf-hero-still {
+  object-position: 64% 14%;
+  filter: saturate(0.9) contrast(1.08) brightness(0.75);
+}
+@media (max-width: 639px) { .pf-hero-still { object-position: 70% 14%; } }
+
+.pf-video-scrim {
+  background:
+    linear-gradient(90deg, rgba(5, 10, 8, 0.92) 0%, rgba(5, 10, 8, 0.55) 52%, rgba(5, 10, 8, 0.15) 100%),
+    linear-gradient(180deg, rgba(5, 10, 8, 0.35) 0%, rgba(5, 10, 8, 0) 45%, rgba(5, 10, 8, 0.96) 100%);
+}
+.pf-hero-legible h1, .pf-hero-legible p, .pf-hero-legible dt, .pf-hero-legible dd { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
+
+.pf-gradient-text {
+  background: linear-gradient(90deg, var(--c-mint), #B8FFDA);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.pf-wa-pulse { animation: pf-wa-pulse 2.5s ease-in-out infinite; }
+@keyframes pf-wa-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); } }
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* =========================================================
+5. RESPONSIVE & MOTION
+========================================================= */
+@media (max-width: 639px) {
+  .pf-hero-video { object-position: 70% 14%; }
+  footer { padding-bottom: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-wa-pulse { animation: none; }
+  .pf-root *, .pf-root *::before, .pf-root *::after { transition-duration: 0.01ms !important; }
+}
+
+/* =========================================================
+6. PAGE-WIDE VIDEO — translucent bands let the fixed video show through
+========================================================= */
+.pf-band     { background-color: rgba(5, 10, 8, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pf-band-alt { background-color: rgba(10, 26, 20, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* Hero stays the most open band: scrim only on the text side and the bottom fade */
+.pf-hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(5, 10, 8, 0.82) 0%, rgba(5, 10, 8, 0.4) 52%, rgba(5, 10, 8, 0) 100%),
+    linear-gradient(180deg, rgba(5, 10, 8, 0.25) 0%, rgba(5, 10, 8, 0) 40%, rgba(5, 10, 8, 0.7) 100%);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .pf-band { background-color: rgba(5, 10, 8, 0.86); }
+  .pf-band-alt { background-color: rgba(10, 26, 20, 0.9); }
+}
